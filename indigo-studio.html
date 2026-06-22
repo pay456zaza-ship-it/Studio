@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INDIGO STUDIO — Graphic, 3D &amp; Infographic Design</title>
+<meta name="description" content="สตูดิโอออกแบบกราฟิกครบวงจร โลโก้ แบนเนอร์ ฉลาก แพ็กเกจจิ้ง สติกเกอร์ โปสเตอร์ และโมเดล 3D Print">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEEAE3;
+    --paper-deep:#E2DBCE;
+    --paper-edge: rgba(25,23,42,0.14);
+    --ink:#19172A;
+    --ink-soft:#5A5468;
+    --ink-faint:#938D9F;
+    --indigo:#352B8C;
+    --indigo-deep:#1A1440;
+    --indigo-bright:#5645E0;
+    --cyan:#1FAEC4;
+    --magenta:#D63E8C;
+    --yellow:#E3AC00;
+    --ff-display:'Space Grotesk', sans-serif;
+    --ff-body:'Inter', sans-serif;
+    --ff-mono:'JetBrains Mono', monospace;
+    --container: 1180px;
+    --r-card: 3px;
+    --r-pill: 999px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ff-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+  input,select,textarea{font-family:inherit;}
+
+  :focus-visible{outline:2px solid var(--indigo-bright); outline-offset:3px;}
+
+  .wrap{max-width:var(--container); margin:0 auto; padding:0 28px;}
+
+  h1,h2,h3{font-family:var(--ff-display); font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
+  .eyebrow{
+    font-family:var(--ff-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--indigo);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px); line-height:1.15; margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft); font-size:16px;}
+  .accent{font-style:italic; color:var(--indigo);}
+
+  section{padding:96px 0;}
+  section.tight{padding:72px 0;}
+
+  /* ---------- registration mark ---------- */
+  .regmark{display:inline-block; flex-shrink:0;}
+  .regmark svg{display:block;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(238,234,227,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--paper-edge);
+    transition:padding .25s ease;
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 0;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--ff-display); font-weight:700; font-size:18px; letter-spacing:0.01em;}
+  .brand .regmark{color:var(--indigo);}
+  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links a{
+    font-size:14.5px; color:var(--ink-soft); position:relative; padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1.5px; width:0;
+    background:var(--indigo-bright); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:var(--ff-mono); font-size:13px; letter-spacing:0.03em;
+    background:var(--ink); color:var(--paper);
+    padding:10px 22px; border-radius:var(--r-pill);
+    border:1px solid var(--ink);
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover{background:var(--indigo-bright); border-color:var(--indigo-bright); transform:translateY(-1px);}
+  .burger{display:none; background:none; border:none; flex-direction:column; gap:5px; padding:6px;}
+  .burger span{width:22px; height:2px; background:var(--ink); display:block;}
+  .mobile-panel{display:none; flex-direction:column; gap:2px; padding:6px 0 22px;}
+  .mobile-panel a{padding:12px 4px; font-size:15px; border-bottom:1px solid var(--paper-edge); color:var(--ink-soft);}
+  .mobile-panel a:hover{color:var(--ink);}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--ff-mono); font-size:13.5px; letter-spacing:0.03em;
+    padding:14px 26px; border-radius:var(--r-pill);
+    border:1px solid var(--ink); transition:all .22s ease; white-space:nowrap;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--indigo-bright); border-color:var(--indigo-bright); transform:translateY(-2px); box-shadow:0 8px 20px rgba(86,69,224,0.25);}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--paper-edge);}
+  .btn-ghost:hover{border-color:var(--ink); transform:translateY(-2px);}
+  .btn-block{width:100%; justify-content:center;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 0;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;}
+  .hero h1{font-size:clamp(38px,5.2vw,64px); line-height:1.08; margin-bottom:22px;}
+  .hero h1 .cycle-wrap{
+    position:relative; display:inline-block; color:var(--indigo);
+    border-bottom:3px solid var(--cyan);
+    transition:border-color .4s ease;
+  }
+  .hero p.lead{font-size:17.5px; color:var(--ink-soft); max-width:460px; margin-bottom:34px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:54px;}
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    background:var(--paper-deep); border:1px solid var(--paper-edge);
+    border-radius:var(--r-card); overflow:hidden;
+  }
+  .stat-strip div{padding:20px 18px; border-right:1px solid var(--paper-edge);}
+  .stat-strip div:last-child{border-right:none;}
+  .stat-num{font-family:var(--ff-mono); font-size:24px; font-weight:600; color:var(--indigo);}
+  .stat-label{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+
+  .hero-art{position:relative;}
+  .crop-frame{position:relative; padding:18px;}
+  .crop-frame img{width:100%; height:560px; object-fit:cover; border-radius:2px; transform:rotate(-1.2deg); box-shadow:0 30px 60px -20px rgba(26,20,64,0.35);}
+  .crop-frame .corner{position:absolute; width:22px; height:22px; color:var(--ink);}
+  .crop-frame .corner svg{width:100%; height:100%;}
+  .crop-frame .c-tl{top:0; left:0;} .crop-frame .c-tr{top:0; right:0; transform:scaleX(-1);}
+  .crop-frame .c-bl{bottom:0; left:0; transform:scaleY(-1);} .crop-frame .c-br{bottom:0; right:0; transform:scale(-1);}
+
+  /* registration-lock animation on hero load */
+  .reg-lock{position:absolute; top:30px; right:30px; width:64px; height:64px;}
+  .reg-lock svg{position:absolute; inset:0; opacity:0;}
+  .reg-lock .c{color:var(--cyan); animation:lockIn .9s 0.15s ease-out forwards;}
+  .reg-lock .m{color:var(--magenta); animation:lockIn .9s 0.3s ease-out forwards;}
+  .reg-lock .y{color:var(--yellow); animation:lockIn .9s 0.45s ease-out forwards;}
+  .reg-lock .k{color:var(--ink); animation:lockIn .9s 0.6s ease-out forwards;}
+  @keyframes lockIn{
+    0%{opacity:0; transform:translate(var(--dx,8px), var(--dy,-8px));}
+    100%{opacity:1; transform:translate(0,0);}
+  }
+  .reg-lock .m{--dx:-8px; --dy:8px;}
+  .reg-lock .y{--dx:8px; --dy:8px;}
+  .reg-lock .k{--dx:0; --dy:0;}
+
+  /* ---------- marquee tags ---------- */
+  .tagline-strip{
+    border-top:1px solid var(--paper-edge); border-bottom:1px solid var(--paper-edge);
+    padding:16px 0; margin-top:96px; overflow:hidden; background:var(--paper-deep);
+  }
+  .marquee{display:flex; gap:36px; white-space:nowrap; animation:scroll 28s linear infinite; width:max-content; font-family:var(--ff-mono); font-size:13px; color:var(--ink-faint);}
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ---------- portfolio ---------- */
+  .filter-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px;}
+  .filter-btn{
+    font-family:var(--ff-mono); font-size:13px; padding:9px 18px; border-radius:var(--r-pill);
+    border:1px solid var(--paper-edge); background:transparent; color:var(--ink-soft); transition:all .2s ease;
+  }
+  .filter-btn:hover{border-color:var(--ink);}
+  .filter-btn.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+  .work-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .work-card{
+    border:1px solid var(--paper-edge); border-radius:var(--r-card); overflow:hidden;
+    background:var(--paper-deep);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .work-card:hover{transform:translateY(-6px); box-shadow:0 24px 40px -22px rgba(26,20,64,0.3);}
+  .work-tile{
+    height:200px; position:relative; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(155deg, var(--tile-a), var(--tile-b));
+  }
+  .work-tile .code{position:absolute; top:14px; left:16px; font-family:var(--ff-mono); font-size:11px; letter-spacing:0.08em; color:rgba(238,234,227,0.85);}
+  .work-tile .regmark{position:absolute; top:14px; right:14px; color:rgba(238,234,227,0.7); width:18px; height:18px;}
+  .work-tile svg.icon{width:64px; height:64px; color:var(--paper); opacity:0.92;}
+  .work-body{padding:20px 22px 24px;}
+  .work-body .cat{font-family:var(--ff-mono); font-size:11.5px; color:var(--ink-faint); letter-spacing:0.04em; margin-bottom:6px;}
+  .work-body h3{font-size:18px; margin-bottom:10px;}
+  .work-tags{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;}
+  .work-tags span{font-family:var(--ff-mono); font-size:11px; color:var(--ink-soft); background:var(--paper); border:1px solid var(--paper-edge); padding:3px 9px; border-radius:var(--r-pill);}
+  .work-link{font-size:13.5px; font-weight:600; color:var(--indigo); display:inline-flex; align-items:center; gap:5px;}
+  .work-link svg{width:13px; height:13px; transition:transform .2s ease;}
+  .work-card:hover .work-link svg{transform:translateX(3px);}
+  .work-count{font-family:var(--ff-mono); font-size:12.5px; color:var(--ink-faint); margin-top:28px;}
+
+  /* ---------- services ---------- */
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--paper-edge); border:1px solid var(--paper-edge); border-radius:var(--r-card); overflow:hidden;}
+  .svc-card{background:var(--paper); padding:32px 28px; transition:background .25s ease;}
+  .svc-card:hover{background:var(--paper-deep);}
+  .svc-code{
+    display:inline-block; font-family:var(--ff-mono); font-size:11.5px; letter-spacing:0.06em;
+    color:var(--paper); background:var(--svc-color, var(--indigo)); padding:4px 10px; border-radius:3px; margin-bottom:18px;
+  }
+  .svc-card h3{font-size:19px; margin-bottom:8px;}
+  .svc-card p{font-size:14.5px; color:var(--ink-soft);}
+
+  /* ---------- pricing ---------- */
+  .price-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .price-card{
+    background:var(--paper-deep); border:1px solid var(--paper-edge); border-radius:var(--r-card);
+    padding:30px 26px; position:relative; display:flex; flex-direction:column; transition:transform .25s ease, border-color .25s ease;
+  }
+  .price-card:hover{transform:translateY(-5px); border-color:var(--indigo-bright);}
+  .price-card.popular{border-color:var(--magenta);}
+  .ribbon{
+    position:absolute; top:-12px; right:22px; background:var(--magenta); color:var(--paper);
+    font-family:var(--ff-mono); font-size:10.5px; letter-spacing:0.06em; padding:5px 12px; border-radius:var(--r-pill);
+  }
+  .price-card h3{font-size:17px; margin-bottom:18px;}
+  .price-from{font-family:var(--ff-mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.04em;}
+  .price-num{font-family:var(--ff-display); font-size:30px; font-weight:700; margin:4px 0 22px;}
+  .price-num span{font-family:var(--ff-mono); font-size:13px; font-weight:400; color:var(--ink-soft);}
+  .price-list{margin-bottom:26px; flex:1;}
+  .price-list li{display:flex; gap:9px; font-size:13.5px; color:var(--ink-soft); margin-bottom:10px; align-items:flex-start;}
+  .price-list svg{width:15px; height:15px; flex-shrink:0; margin-top:2px; color:var(--indigo-bright);}
+
+  /* ---------- testimonials ---------- */
+  .test-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .test-card{
+    background:var(--paper-deep); border:1px solid var(--paper-edge); border-radius:var(--r-card);
+    padding:30px 28px; position:relative;
+  }
+  .test-dot{width:10px; height:10px; border-radius:50%; background:var(--dot-color, var(--indigo)); margin-bottom:18px;}
+  .test-card p.quote{font-size:16px; line-height:1.65; margin-bottom:22px; color:var(--ink);}
+  .test-who{font-family:var(--ff-mono); font-size:12.5px; color:var(--ink-soft);}
+  .test-who b{color:var(--ink); font-family:var(--ff-body); font-weight:600; font-size:14px; display:block; margin-bottom:2px;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 0.85fr; gap:64px; align-items:center;}
+  .about-grid p.body-copy{color:var(--ink-soft); font-size:16px; margin-bottom:36px; max-width:520px;}
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .pillar h4{font-family:var(--ff-mono); font-size:12.5px; letter-spacing:0.06em; color:var(--indigo); margin-bottom:8px; text-transform:uppercase;}
+  .pillar p{font-size:14px; color:var(--ink-soft);}
+  .about-art .crop-frame img{height:480px;}
+  .about-caption{font-family:var(--ff-mono); font-size:12px; color:var(--ink-faint); text-align:center; margin-top:14px; letter-spacing:0.02em;}
+
+  /* ---------- contact ---------- */
+  .contact-wrap{display:grid; grid-template-columns:0.8fr 1.2fr; gap:64px;}
+  .contact-info p{color:var(--ink-soft); font-size:15.5px; margin-bottom:30px; max-width:340px;}
+  .info-row{display:flex; align-items:center; gap:12px; font-family:var(--ff-mono); font-size:14px; margin-bottom:14px; color:var(--ink);}
+  .info-row svg{width:16px; height:16px; color:var(--indigo);}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .field{display:flex; flex-direction:column; gap:8px; margin-bottom:18px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-family:var(--ff-mono); font-size:12px; letter-spacing:0.04em; color:var(--ink-soft); text-transform:uppercase;}
+  .field input, .field select, .field textarea{
+    background:var(--paper-deep); border:1px solid var(--paper-edge); border-radius:var(--r-card);
+    padding:13px 15px; font-size:14.5px; color:var(--ink); transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--indigo-bright); outline:none;}
+  .field textarea{resize:vertical; min-height:110px;}
+  .form-note{font-family:var(--ff-mono); font-size:12px; color:var(--ink-faint); margin-top:14px;}
+  .form-success{display:none; align-items:center; gap:10px; font-family:var(--ff-mono); font-size:13.5px; color:var(--indigo); background:var(--paper-deep); border:1px solid var(--indigo-bright); padding:14px 16px; border-radius:var(--r-card); margin-top:16px;}
+  .form-success.show{display:flex;}
+  .form-success svg{width:16px; height:16px; flex-shrink:0;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--paper-edge); padding:36px 0;}
+  .foot-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;}
+  .foot-row .brand{font-size:15px;}
+  footer p{font-family:var(--ff-mono); font-size:12.5px; color:var(--ink-faint);}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width:980px){
+    .hero-grid, .about-grid, .contact-wrap{grid-template-columns:1fr; gap:40px;}
+    .work-grid, .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .price-grid{grid-template-columns:repeat(2,1fr);}
+    .test-grid{grid-template-columns:1fr;}
+    .pillars{grid-template-columns:1fr;}
+    .crop-frame img{height:380px;}
+    .about-art{order:-1;}
+  }
+  @media (max-width:700px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .mobile-panel.open{display:flex;}
+    section{padding:64px 0;}
+    .work-grid, .svc-grid, .price-grid{grid-template-columns:1fr;}
+    .stat-strip{grid-template-columns:1fr;}
+    .stat-strip div{border-right:none; border-bottom:1px solid var(--paper-edge);}
+    .stat-strip div:last-child{border-bottom:none;}
+    .form-grid{grid-template-columns:1fr;}
+    .hero-ctas{flex-direction:column; align-items:stretch;}
+    .hero-ctas .btn{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="regmark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.4"/></svg>
+      </span>
+      INDIGO STUDIO
+    </a>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">เริ่มโปรเจกต์</a>
+    <button class="burger" id="burgerBtn" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="wrap mobile-panel" id="mobilePanel">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="regmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          Graphic · 3D · Infographic
+        </div>
+        <h1>
+          ออกแบบทุกอย่าง<br>
+          ที่เรียกว่า <span class="cycle-wrap"><span id="cycleWord">กราฟิก</span></span>
+        </h1>
+        <p class="lead">ตั้งแต่โลโก้ แบนเนอร์ ฉลากสินค้า สติกเกอร์ โปสเตอร์ ไปจนถึงปั้นโมเดล 3D Print และตัดต่อภาพ — ครบจบในสตูดิโอเดียว ไม่ต้องวิ่งหาช่างหลายเจ้า</p>
+        <div class="hero-ctas">
+          <a href="#work" class="btn btn-primary">
+            ดูผลงานทั้งหมด
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#services" class="btn btn-ghost">บริการของเรา</a>
+        </div>
+        <div class="stat-strip">
+          <div><div class="stat-num">120+</div><div class="stat-label">โปรเจกต์</div></div>
+          <div><div class="stat-num">6</div><div class="stat-label">บริการหลัก</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-label">พึงพอใจ</div></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="crop-frame">
+          <span class="corner c-tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="corner c-tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="corner c-bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="corner c-br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <img src="https://preview--graphic-creations-hub.lovable.app/assets/hero-DQqYnV0r.jpg" alt="Geometric 3D design composition">
+          <div class="reg-lock" aria-hidden="true">
+            <svg class="c" width="64" height="64" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="m" width="64" height="64" viewBox="0 0 24 24" fill="none"><path d="M12 4V20M4 12H20" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="y" width="64" height="64" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="k" width="64" height="64" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tagline-strip">
+      <div class="marquee" id="marquee">
+        <span>#3d</span><span>#ads</span><span>#brand</span><span>#campaign</span><span>#craft</span><span>#die-cut</span><span>#fun</span><span>#identity</span><span>#mark</span><span>#model</span><span>#outdoor</span><span>#poster</span><span>#premium</span><span>#print</span><span>#typography</span>
+        <span>#3d</span><span>#ads</span><span>#brand</span><span>#campaign</span><span>#craft</span><span>#die-cut</span><span>#fun</span><span>#identity</span><span>#mark</span><span>#model</span><span>#outdoor</span><span>#poster</span><span>#premium</span><span>#print</span><span>#typography</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="regmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.6"/></svg></span>Selected Work</div>
+        <h2>ผลงานล่าสุด</h2>
+        <p>เลือกดูตามประเภทงาน — ทุกชิ้นผ่านการพิมพ์จริงหรือปั้นจริงแล้วทั้งหมด</p>
+      </div>
+
+      <div class="filter-row reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Label & Packaging">Label &amp; Packaging</button>
+        <button class="filter-btn" data-filter="3D Print">3D Print</button>
+        <button class="filter-btn" data-filter="Logo">Logo</button>
+        <button class="filter-btn" data-filter="Sticker">Sticker</button>
+        <button class="filter-btn" data-filter="Banner">Banner</button>
+        <button class="filter-btn" data-filter="Poster">Poster</button>
+      </div>
+
+      <div class="work-grid" id="workGrid"><!-- injected --></div>
+      <p class="work-count reveal" id="workCount">แสดง 6 จาก 6 ผลงาน</p>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" style="background:var(--paper-deep);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="regmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.6"/></svg></span>Services</div>
+        <h2>ทุกบริการ <span class="accent">อยู่ที่นี่</span></h2>
+        <p>เลือกบริการที่ตรงกับโจทย์ของคุณ หรือคุยกับเราเพื่อออกแบบแพ็กเกจเฉพาะ</p>
+      </div>
+
+      <div class="svc-grid reveal" id="svcGrid"><!-- injected --></div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="regmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.6"/></svg></span>Pricing</div>
+        <h2>ราคา<span class="accent">เริ่มต้น</span></h2>
+        <p>ราคาขึ้นอยู่กับความซับซ้อนของงาน — ทักมาคุยเพื่อรับใบเสนอราคาที่แม่นยำ</p>
+      </div>
+
+      <div class="price-grid reveal">
+        <div class="price-card">
+          <h3>Logo Design</h3>
+          <div class="price-from">เริ่มต้น</div>
+          <div class="price-num">500 <span>บาท</span></div>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ไฟล์ AI / PNG / SVG</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>แก้ไขได้ 3 รอบ</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ส่งใน 3–5 วัน</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-block">ขอใบเสนอราคา</a>
+        </div>
+
+        <div class="price-card popular">
+          <span class="ribbon">Popular</span>
+          <h3>Banner / Poster</h3>
+          <div class="price-from">เริ่มต้น</div>
+          <div class="price-num">300 <span>บาท / ชิ้น</span></div>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ขนาดตามใช้งานจริง</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>แก้ไขได้ 2 รอบ</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ส่งใน 1–2 วัน</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-block">ขอใบเสนอราคา</a>
+        </div>
+
+        <div class="price-card">
+          <h3>Label &amp; Packaging</h3>
+          <div class="price-from">เริ่มต้น</div>
+          <div class="price-num">800 <span>บาท</span></div>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mockup ตัวอย่าง</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ไฟล์พร้อมพิมพ์</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ปรึกษาโรงพิมพ์ฟรี</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-block">ขอใบเสนอราคา</a>
+        </div>
+
+        <div class="price-card">
+          <h3>3D Model &amp; Print</h3>
+          <div class="price-from">เริ่มต้น</div>
+          <div class="price-num">1,000 <span>บาท / โมเดล</span></div>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ไฟล์ STL / OBJ</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ปริ้น 3D เสริม</li>
+            <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ปรับ topology</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-block">ขอใบเสนอราคา</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimonials" style="background:var(--paper-deep);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow"><span class="regmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.6"/></svg></span>Testimonials</div>
+        <h2>เสียงจาก<span class="accent">ลูกค้า</span></h2>
+      </div>
+
+      <div class="test-grid reveal">
+        <div class="test-card">
+          <div class="test-dot" style="--dot-color:var(--cyan)"></div>
+          <p class="quote">งานเร็วมาก ทีมตอบไวและแก้ไขให้ตามที่ขอทุกจุด สุดท้ายโลโก้ที่ได้ตรงกับ mood ของแบรนด์เราเป๊ะมาก</p>
+          <div class="test-who"><b>คุณพลอย</b>เจ้าของแบรนด์เครื่องสำอาง</div>
+        </div>
+        <div class="test-card">
+          <div class="test-dot" style="--dot-color:var(--magenta)"></div>
+          <p class="quote">ดีไซน์โลโก้ออกมาดีเกินกว่าที่คาดไว้ คุยงานง่าย ทีมงานใส่ใจรายละเอียดทุกขั้นตอนของการทำงาน</p>
+          <div class="test-who"><b>คุณเอก</b>Founder, Café Studio</div>
+        </div>
+        <div class="test-card">
+          <div class="test-dot" style="--dot-color:var(--yellow)"></div>
+          <p class="quote">ใช้บริการต่อเนื่องมาหลายโปรเจกต์ ทั้งแบนเนอร์และแพ็กเกจจิ้ง คุณภาพงานสม่ำเสมอทุกครั้ง</p>
+          <div class="test-who"><b>คุณมิ้น</b>Marketing Manager</div>
+        </div>
+        <div class="test-card">
+          <div class="test-dot" style="--dot-color:var(--indigo-bright)"></div>
+          <p class="quote">ฉลากสินค้าที่ออกแบบให้ดูพรีเมียมขึ้นมาก พอเปลี่ยนแพ็กใหม่ยอดขายขยับขึ้นอย่างเห็นได้ชัด</p>
+          <div class="test-who"><b>คุณตี๋</b>เจ้าของร้านขนม</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow reveal"><span class="regmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.6"/></svg></span>About</div>
+        <h2 class="reveal" style="font-size:clamp(26px,3.6vw,38px); line-height:1.2; margin-bottom:20px;">สตูดิโอเล็กๆ ที่หลงรัก <span class="accent">ทุกพิกเซลและทุกชั้นพิมพ์</span></h2>
+        <p class="body-copy reveal">เราเริ่มจากการทำกราฟิกในห้องเล็กๆ ก่อนจะขยายไปสู่งานปั้นโมเดล 3D Print ตัดต่อภาพ ทำเว็บไซต์ และอินโฟกราฟิกให้ธุรกิจหลากหลายขนาด — เราเชื่อว่าการออกแบบที่ดีไม่ใช่แค่สวย แต่ต้องเล่าเรื่องของแบรนด์ได้ตั้งแต่วินาทีแรกที่เห็น</p>
+        <div class="pillars reveal">
+          <div class="pillar"><h4>Concept</h4><p>เริ่มจากโจทย์ ไม่ใช่เทรนด์</p></div>
+          <div class="pillar"><h4>Craft</h4><p>ใส่ใจรายละเอียดทุกชิ้นงาน</p></div>
+          <div class="pillar"><h4>Care</h4><p>ดูแลตั้งแต่ไฟล์จนถึงพิมพ์จริง</p></div>
+        </div>
+      </div>
+      <div class="about-art reveal">
+        <div class="crop-frame">
+          <span class="corner c-tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="corner c-tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="corner c-bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="corner c-br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2V10M2 2H10" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <img src="https://preview--graphic-creations-hub.lovable.app/assets/work-3d-Dn5T29Ux.jpg" alt="3D craft work in progress">
+        </div>
+        <p class="about-caption">Crafted with care, shipped on time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" style="background:var(--paper-deep);">
+    <div class="wrap contact-wrap">
+      <div class="contact-info reveal">
+        <div class="eyebrow"><span class="regmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.6"/></svg></span>Quote Request</div>
+        <h2 style="font-size:clamp(26px,3.6vw,36px); margin-bottom:14px;">ขอใบเสนอราคา <span class="accent">ฟรี ไม่มีค่าใช้จ่าย</span></h2>
+        <p>กรอกรายละเอียดงานของคุณ ทีมงานตอบกลับภายใน 24 ชม.</p>
+        <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6l9 7 9-7M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6"/></svg>hello@indigostudio.co</div>
+        <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>ตอบกลับภายใน 24 ชม.</div>
+        <div class="info-row"><svg viewBox="0 0 24 24" fill="none"><path d="M8 12h8M8 16h5M7 4h10a2 2 0 012 2v14l-4-2H7a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6"/></svg>@indigo.studio · Line</div>
+      </div>
+
+      <form class="reveal" id="quoteForm">
+        <div class="form-grid">
+          <div class="field"><label for="f-name">ชื่อ</label><input id="f-name" type="text" placeholder="ชื่อของคุณ" required></div>
+          <div class="field"><label for="f-contact">อีเมล / ช่องทางติดต่อ</label><input id="f-contact" type="text" placeholder="email หรือ Line ID" required></div>
+          <div class="field"><label for="f-type">ประเภทงาน</label>
+            <select id="f-type">
+              <option>Logo</option><option>Banner / Poster</option><option>Label &amp; Packaging</option><option>Sticker</option><option>3D Model &amp; Print</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-budget">งบประมาณ</label>
+            <select id="f-budget">
+              <option>&lt; 1,000 บาท</option><option>1,000 – 3,000 บาท</option><option>3,000 – 10,000 บาท</option><option>10,000+ บาท</option>
+            </select>
+          </div>
+          <div class="field full"><label for="f-detail">รายละเอียด</label><textarea id="f-detail" placeholder="เล่าคร่าวๆ ว่าอยากได้งานแบบไหน"></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          ส่งข้อความ
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="form-note">* นี่คือเว็บตัวอย่างสำหรับพรีวิว ฟอร์มนี้ยังไม่เชื่อมต่อระบบส่งจริง</p>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          ขอบคุณครับ/ค่ะ — เราได้รับข้อความแล้ว เดี๋ยวติดต่อกลับภายใน 24 ชม.
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <a href="#top" class="brand">
+      <span class="regmark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.4"/></svg></span>
+      Indigo Studio
+    </a>
+    <p>© 2026 Indigo Studio — All graphic things, done right.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- data ----------
+  const works = [
+    {title:"Premium Box Series", cat:"Label & Packaging", code:"PKG/01", tags:["#premium","#craft","#print"], colorA:"#352B8C", colorB:"#5645E0", icon:"box"},
+    {title:"Organic Sculpture", cat:"3D Print", code:"3DP/02", tags:["#3d","#model","#craft"], colorA:"#1AA0B5", colorB:"#1FAEC4", icon:"cube"},
+    {title:"Mark Identity", cat:"Logo", code:"LGO/03", tags:["#identity","#mark","#brand"], colorA:"#1A1440", colorB:"#352B8C", icon:"mark"},
+    {title:"Die-cut Pack", cat:"Sticker", code:"STK/04", tags:["#die-cut","#fun","#print"], colorA:"#A8316F", colorB:"#D63E8C", icon:"sticker"},
+    {title:"Street Campaign", cat:"Banner", code:"BNR/05", tags:["#outdoor","#ads","#campaign"], colorA:"#B8890A", colorB:"#E3AC00", icon:"banner"},
+    {title:"Type Driven", cat:"Poster", code:"PST/06", tags:["#typography","#poster","#brand"], colorA:"#1FAEC4", colorB:"#352B8C", icon:"type"}
+  ];
+
+  const icons = {
+    box:'<svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5-9 5-9-5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 8v8l9 5 9-5V8M12 13v8" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    cube:'<svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    mark:'<svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.4"/></svg>',
+    sticker:'<svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 5.6L21 9l-4.7 4 1.4 6.5L12 16.8 6.3 19.5 7.7 13 3 9l6.4-1.4L12 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    banner:'<svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 3v18M4 4h13l-2.5 4L17 12H4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    type:'<svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M9 6v14M9 6L6 4M9 6l3-2M15 11h4M15 11v9M15 11l-2-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  const workGrid = document.getElementById('workGrid');
+  function renderWorks(filter){
+    workGrid.innerHTML = '';
+    const list = filter === 'all' ? works : works.filter(w => w.cat === filter);
+    list.forEach(w => {
+      const card = document.createElement('div');
+      card.className = 'work-card';
+      card.innerHTML = `
+        <div class="work-tile" style="--tile-a:${w.colorA}; --tile-b:${w.colorB}">
+          <span class="code">${w.code}</span>
+          <span class="regmark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M12 1.5V6M12 18V22.5M1.5 12H6M18 12H22.5" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          ${icons[w.icon]}
+        </div>
+        <div class="work-body">
+          <div class="cat">${w.cat}</div>
+          <h3>${w.title}</h3>
+          <div class="work-tags">${w.tags.map(t => `<span>${t}</span>`).join('')}</div>
+          <a href="#" class="work-link">ดูผลงาน <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>`;
+      workGrid.appendChild(card);
+    });
+    document.getElementById('workCount').textContent = `แสดง ${list.length} จาก ${works.length} ผลงาน`;
+  }
+  renderWorks('all');
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWorks(btn.dataset.filter);
+    });
+  });
+
+  // ---------- services ----------
+  const services = [
+    {code:"LOGO", color:"#352B8C", title:"Logo Design", desc:"เอกลักษณ์แบรนด์ที่จดจำได้ในจังหวะแรก"},
+    {code:"BANR", color:"#E3AC00", title:"Banner & Ads", desc:"แบนเนอร์โฆษณาออนไลน์ / ป้ายขนาดใหญ่"},
+    {code:"PACK", color:"#D63E8C", title:"Label & Packaging", desc:"ฉลากสินค้าและบรรจุภัณฑ์พร้อมพิมพ์จริง"},
+    {code:"3DPR", color:"#1FAEC4", title:"3D Modeling & Print", desc:"ปั้นโมเดล 3D ตั้งแต่ไฟล์จนถึงชิ้นงานจริง"},
+    {code:"STKR", color:"#5645E0", title:"Sticker Design", desc:"สติกเกอร์ Die-cut ภาพคม สีจัด"},
+    {code:"POST", color:"#1A1440", title:"Poster & Infographic", desc:"โปสเตอร์ อินโฟกราฟิก เล่าเรื่องด้วยภาพ"}
+  ];
+  document.getElementById('svcGrid').innerHTML = services.map(s => `
+    <div class="svc-card">
+      <span class="svc-code" style="--svc-color:${s.color}">${s.code}</span>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+    </div>`).join('');
+
+  // ---------- hero cycling word ----------
+  const words = ["กราฟิก","โลโก้","แพ็กเกจจิ้ง","โมเดล 3D","สติกเกอร์"];
+  const colors = ["var(--cyan)","var(--magenta)","var(--yellow)","var(--indigo-bright)"];
+  let wi = 0;
+  const cycleEl = document.getElementById('cycleWord');
+  const cycleWrap = document.querySelector('.cycle-wrap');
+  setInterval(() => {
+    wi = (wi + 1) % words.length;
+    cycleEl.style.opacity = 0;
+    setTimeout(() => {
+      cycleEl.textContent = words[wi];
+      cycleWrap.style.borderColor = colors[wi % colors.length];
+      cycleEl.style.opacity = 1;
+    }, 250);
+  }, 2400);
+  cycleEl.style.transition = 'opacity .25s ease';
+
+  // ---------- mobile menu ----------
+  const burger = document.getElementById('burgerBtn');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => panel.classList.toggle('open'));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => panel.classList.remove('open')));
+
+  // ---------- scroll reveal ----------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- contact form ----------
+  document.getElementById('quoteForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formSuccess').classList.add('show');
+  });
+</script>
+</body>
+</html>
